@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Segoe UI',sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(120deg,#ff4d88,#ff99cc,#ffc1e3);
+  text-align:center;
+  color:white;
+}
+
+/* Screens */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  transition: opacity 0.5s ease;
+}
+.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Texts & Buttons */
+h1{font-size:42px;margin-bottom:20px;}
+p{font-size:20px;margin:10px 0;}
+button{
+  padding:15px 35px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4d88;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Falling hearts & flowers */
+.fall{
+  position:fixed;
+  top:-10px;
+  font-size:24px;
+  animation:fall 6s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* Bouquet animation */
+#s4 img{
+  display:block;
+  margin:0 auto;
+  max-width:300px;
+  animation:float 4s ease-in-out infinite;
+  z-index:10;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen">
+  <h1>Hey ❤️</h1>
+  <button onclick="go()">Press Here 💌</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen hidden">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button onclick="yes()">Yes 💘</button>
+  <button onclick="no(event)">No 🙃</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen hidden">
+  <h1>Congratulations 🎉</h1>
+  <p>You are my Valentine 💞</p>
+</div>
+
+<!-- SCREEN 4 (BOUQUET + SONG) -->
+<div id="s4" class="screen hidden">
+  <img src="bouquet.png" alt="Bouquet">
+  <p style="font-size:22px;">Bouquet for you 🌹</p>
+  <p>
+    This bouquet holds my feelings,<br>
+    my smiles, my prayers,<br>
+    and every heartbeat that whispers<br>
+    <b>I choose you.</b>
+  </p>
+  <button onclick="final()">Next ❤️</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="s5" class="screen hidden">
+  <h1 style="font-size:55px;">I LOVE YOU ❤️</h1>
+  <p style="font-size:24px;">Forever & Always 💫</p>
+</div>
+
+<script>
+let noCount = 0;
+
+function go(){
+  document.getElementById("s1").classList.add("hidden");
+  document.getElementById("s2").classList.remove("hidden");
+}
+
+function no(e){
+  noCount++;
+  const btn = e.target;
+  // make the "No" button move around
+  btn.style.position="absolute";
+  btn.style.top = Math.random()*70 + "vh";
+  btn.style.left = Math.random()*70 + "vw";
+  alert("Oops 😌 There's only one answer!");
+}
+
+function yes(){
+  document.getElementById("s2").classList.add("hidden");
+  document.getElementById("s3").classList.remove("hidden");
+
+  startFall();
+
+  const song = document.getElementById("song");
+  song.play().catch(()=>alert("Tap the screen again to play music 🎵"));
+
+  setTimeout(()=>{
+    document.getElementById("s3").classList.add("hidden");
+    document.getElementById("s4").classList.remove("hidden");
+  },3000);
+}
+
+function final(){
+  document.getElementById("s4").classList.add("hidden");
+  document.getElementById("s5").classList.remove("hidden");
+}
+
+function startFall(){
+  let interval = setInterval(()=>{
+    let e = document.createElement("div");
+    e.className = "fall";
+    e.style.left = Math.random()*100 + "vw";
+    e.style.fontSize = (20 + Math.random()*20) + "px";
+    e.innerHTML = Math.random()>0.5 ? "❤️" : "🌸";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6000);
+  },250);
+
+  // stop after 10 seconds
+  setTimeout(()=>clearInterval(interval),10000);
+}
+</script>
+
+</body>
+</html>
